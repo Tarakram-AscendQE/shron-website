@@ -29,7 +29,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ["scripts/**/*.ts", "vite.config.ts"],
+    files: ["scripts/**/*.ts", "vite.config.ts", "server.js", "server/**/*.js"],
     extends: [js.configs.recommended, ...tseslint.configs.strictTypeChecked],
     languageOptions: {
       globals: globals.node,

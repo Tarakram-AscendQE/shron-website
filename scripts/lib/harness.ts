@@ -96,9 +96,13 @@ export function findChrome(): string {
 }
 
 export function assertBuilt(): void {
-  for (const dir of [originalDir, builtDir]) {
-    if (!existsSync(join(dir, "index.html"))) throw new Error(`${dir} has no index.html. Build first: npm run build`);
+  if (!existsSync(join(originalDir, "index.html"))) {
+    throw new Error(
+      `The original site is not in ${originalDir}. Unpack it from the first commit: git archive 8f366b5 initial-app | tar -x`,
+    );
   }
+  if (!existsSync(join(builtDir, "index.html")))
+    throw new Error(`${builtDir} has no index.html. Build first: npm run build`);
 }
 
 /** Freezes motion and shows everything that would fade in on scroll, so both pages are compared at rest. */

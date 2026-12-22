@@ -7,4 +7,6 @@ dist
 test-results
 visual-report
 interaction-report
+# The original site; unpack from commit 8f366b5 only to run the comparisons (see README, Verification).
+initial-app
 .DS_Store

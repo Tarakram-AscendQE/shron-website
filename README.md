@@ -4,12 +4,15 @@ The website for SHRON Ventures (www.shronventures.com): executive coaching, cons
 education, led by Madhu Murty Ronanki.
 
 Built with **React 19, TypeScript (strict), Tailwind CSS 4, React Router, and Vite**. Every page is
-prerendered to static HTML at build time, then the script takes over in the browser. Any web host that
-serves files can run it; there is no server code and no database.
+prerendered to static HTML at build time, then the script takes over in the browser. There is no database.
+It runs on a Node.js host (currently GoDaddy Node.js Hosting) through a small server, `server.js`, or on any
+host that serves plain files.
 
-This is a technology migration of the original hand-built HTML site, which is kept unchanged in
-[`initial-app/`](initial-app/) as the visual reference. The new site matches it **pixel for pixel**: all 14 pages
-at five screen widths, plus hover, focus, menu, film, and form behavior (see [Verification](#verification)).
+This is a technology migration of the original hand-built HTML site. The original was kept in `initial-app/`
+as the visual reference and has since been removed; it is preserved in the
+[first commit](https://github.com/Tarakram-AscendQE/shron-website/tree/8f366b502f84bbfce020962948ba0cf54261e647/initial-app).
+The new site matches it **pixel for pixel**: all 14 pages at five screen widths, plus hover, focus, menu, film,
+and form behavior (see [Verification](#verification)).
 
 ## Quick start
 
@@ -18,35 +21,40 @@ Requires Node.js 22.18 or later.
 ```bash
 npm install
 npm run dev          # http://localhost:5173, with instant reload
-npm run build        # type-check, build, and prerender to dist/site
-npm run preview      # serve dist/site at http://localhost:4173
+npm run check        # lint, type-check, test, and build: run before every push
+npm start            # serve the build as the host does, at http://localhost:3000
 ```
 
 ## Scripts
 
-| Command                     | What it does                                                                      |
-| --------------------------- | --------------------------------------------------------------------------------- |
-| `npm run dev`               | Development server.                                                               |
-| `npm run build`             | Type-check, then build the browser and server bundles, then prerender every page. |
-| `npm run preview`           | Serve the finished site from `dist/site`.                                         |
-| `npm run typecheck`         | TypeScript, all projects (app, tests, build scripts).                             |
-| `npm run lint`              | ESLint, including accessibility rules.                                            |
-| `npm run format`            | Prettier, including Tailwind class ordering.                                      |
-| `npm test`                  | Unit and rendering tests (Vitest).                                                |
-| `npm run test:visual`       | Pixel comparison of every page against `initial-app` (needs a build and Chrome).  |
-| `npm run test:interactions` | Behavior comparison against `initial-app` (needs a build and Chrome).             |
-| `npm run check`             | Lint, test, and build: run before every deploy.                                   |
+| Command                     | What it does                                                                             |
+| --------------------------- | ---------------------------------------------------------------------------------------- |
+| `npm run dev`               | Development server.                                                                      |
+| `npm run build`             | Build the browser and server bundles, then prerender every page to `dist/site`.          |
+| `npm start`                 | Serve `dist/site` with `server.js`, as the Node.js host does (port 3000 locally).        |
+| `npm run preview`           | Serve `dist/site` with Vite's preview server.                                            |
+| `npm run typecheck`         | TypeScript, all projects (app, tests, build scripts, server).                            |
+| `npm run lint`              | ESLint, including accessibility rules.                                                   |
+| `npm run format`            | Prettier, including Tailwind class ordering.                                             |
+| `npm test`                  | Unit, rendering, and server tests (Vitest).                                              |
+| `npm run test:visual`       | Pixel comparison of every page against the original (see [Verification](#verification)). |
+| `npm run test:interactions` | Behavior comparison against the original (see [Verification](#verification)).            |
+| `npm run check`             | Lint, type-check, test, and build: run before every push.                                |
+
+`npm run build` does not type-check, because the host builds without the development tools; `npm run check`
+does.
 
 ## Project structure
 
 ```text
 SHRON-Ventures-website/
-├── initial-app/             The original HTML site, unchanged. Reference only; nothing here is used at runtime.
+├── server.js                Starts the web server (npm start)
+├── server/app.js            The web server: clean addresses, redirects, headers, 404 page, compression
 ├── public/                  Files served at fixed addresses: icons, share image, the film and its poster, _headers
 ├── scripts/
 │   ├── prerender.ts         Writes dist/site: one HTML file per page, feed.xml, sitemap.xml, robots.txt, _redirects
-│   ├── visual-compare.ts    Screenshot comparison with initial-app
-│   ├── interaction-compare.ts  Behavior comparison with initial-app
+│   ├── visual-compare.ts    Screenshot comparison with the original site
+│   ├── interaction-compare.ts  Behavior comparison with the original site
 │   └── lib/harness.ts       Shared test servers and image diffing
 ├── src/
 │   ├── assets/              Fonts (Sora, self-hosted) and images, fingerprinted by the build
@@ -70,6 +78,7 @@ SHRON-Ventures-website/
 │   └── entry-server.tsx     Build-time entry for prerendering, feed, and sitemap
 ├── tests/                   Vitest tests
 ├── .env.example             Every setting, documented
+├── .npmrc                   Points npm at the public registry (GoDaddy requires it)
 └── index.html               Page shell used by the build
 ```
 
@@ -91,25 +100,59 @@ public pages.
 
 How the forms deliver, in order: a newsletter service (subscriptions only; the browser posts to it in a new
 tab and the service asks the reader to confirm), then the form service, then the visitor's email app with the
-message filled in. This is the same as the original site. The newsletter setup steps are in
-[`initial-app/README.md`](initial-app/README.md), Steps 5 and 6.
+message filled in. This is the same as the original site. The newsletter setup steps are in the original
+[README](https://github.com/Tarakram-AscendQE/shron-website/blob/8f366b502f84bbfce020962948ba0cf54261e647/initial-app/README.md),
+Steps 5 and 6.
 
 ## Adding an essay
 
 1. Copy `src/content/essays/_template.md` to a new file named in lowercase with hyphens, for example
    `who-answers-for-the-ai.md`. The name becomes the address: `/essays/who-answers-for-the-ai`.
 2. Fill in the settings at the top (title, summary, topic, date, color, link) and write the essay below.
-3. `npm run build`. A mistake in the file stops the build with a plain message saying what to fix.
-4. Upload `dist/site`. The newest four essays appear as cards on the home and Writing pages; older ones move
-   to the archive. The feed updates, so an RSS-to-email newsletter sends the new essay by itself.
+3. `npm run check`. A mistake in the file stops the build with a plain message saying what to fix.
+4. Commit and push to `main`; the host rebuilds the site. The newest four essays appear as cards on the home
+   and Writing pages; older ones move to the archive. The feed updates, so an RSS-to-email newsletter sends
+   the new essay by itself.
 
-This replaces `python3 source/build.py` in [`initial-app/ESSAY-PLAN.md`](initial-app/ESSAY-PLAN.md); the
-rest of that plan (rhythm, house style, topics) still applies. Links inside essays can use site paths
+This replaces `python3 source/build.py` in the original
+[ESSAY-PLAN.md](https://github.com/Tarakram-AscendQE/shron-website/blob/8f366b502f84bbfce020962948ba0cf54261e647/initial-app/ESSAY-PLAN.md);
+the rest of that plan (rhythm, house style, topics) still applies. Links inside essays can use site paths
 (`/programs#ai-quality-engineer`) or the original file names (`programs.html#ai-quality-engineer`).
 
 ## Deploying
 
-Upload the **contents** of `dist/site` to the web root, or point the host's build at this repository:
+### GoDaddy Node.js Hosting (the current host)
+
+GoDaddy builds and runs the site from this repository. On each deploy it installs the packages in
+`dependencies` (not `devDependencies`), runs `npm run build`, then runs `npm start`. `npm start` runs
+`server.js`, which serves `dist/site` on the port GoDaddy sets in `PORT`.
+
+To set it up:
+
+1. In Node.js Hosting, create an app and connect it to this GitHub repository, branch `main`.
+2. If it asks: build command `npm run build`, start command `npm start`, Node.js 22 or later.
+3. Settings are optional. The defaults suit www.shronventures.com. To change one, add the `VITE_…` variable
+   from [Settings](#settings) in the app's environment variables and redeploy: values are fixed into the
+   pages at build time.
+4. Connect the domain in GoDaddy. HTTPS is included.
+5. Check the live site: `/programs` opens, `/essay-price-of-effort.html` moves to `/essays/price-of-effort`, and
+   a made-up address shows the "page does not exist" page.
+
+Rules that keep this working (from GoDaddy's [deploy contract](https://github.com/godaddy/nodejs-hosting-agent-skill)):
+
+- **Keep the build's packages in `dependencies`**: `vite`, `@vitejs/plugin-react`, `tailwindcss`, and
+  `@tailwindcss/vite`, besides React. Anything the build or the server needs must be there; anything only for
+  development (tests, lint, types) stays in `devDependencies`.
+- **Keep `main`, `scripts.build`, and `scripts.start`** in `package.json`, and the `.npmrc` file.
+- **The server listens on `PORT`.** Never a fixed port number in code.
+
+To try exactly what GoDaddy runs: `npm ci --omit=dev && npm run build && npm start`, then open
+http://localhost:3000.
+
+### Other hosts
+
+Any host that runs `npm start` works the same way. For a host that serves plain files, upload the
+**contents** of `dist/site` to the web root, or point the host's build at this repository:
 
 | Host             | Build command   | Output folder | Notes                                                                |
 | ---------------- | --------------- | ------------- | -------------------------------------------------------------------- |
@@ -118,15 +161,17 @@ Upload the **contents** of `dist/site` to the web root, or point the host's buil
 | Vercel           | `npm run build` | `dist/site`   | Add `"cleanUrls": true` in Vercel settings; add the essay redirects. |
 | GitHub Pages     | `npm run build` | `dist/site`   | Clean URLs work; old essay addresses redirect in the browser.        |
 
-Set the custom 404 page to `404.html` if the host asks. Domain, HTTPS, and search-engine steps are unchanged:
-see [`initial-app/README.md`](initial-app/README.md), Steps 3, 7, and 8.
+Set the custom 404 page to `404.html` if the host asks. Search-engine steps are unchanged: see the original
+[README](https://github.com/Tarakram-AscendQE/shron-website/blob/8f366b502f84bbfce020962948ba0cf54261e647/initial-app/README.md),
+Step 8.
 
 ### Addresses
 
 Pages now have clean addresses: `/programs` instead of `programs.html`, and essays live under `/essays/`
-(`/essays/price-of-effort` instead of `essay-price-of-effort.html`). The original addresses still work: hosts
-serve `programs.html` at both, `_redirects` sends old essay addresses to the new ones with a permanent
-redirect, and on any host the not-found page forwards an old `.html` address to its new home.
+(`/essays/price-of-effort` instead of `essay-price-of-effort.html`). The original addresses still work:
+`server.js` moves every old address to its new one with a permanent redirect, keeping any `?…` part. Static
+hosts serve `programs.html` at both addresses, and `_redirects` moves the old essay addresses. On any host the
+not-found page also forwards an old `.html` address to its new home.
 
 ## How it works
 
@@ -157,6 +202,10 @@ are typed data in `src/content/`.
 The migration is checked against the original in a real browser. Both commands serve `initial-app/site`
 and `dist/site` side by side and run Chrome. Set `CHROME_PATH` if Chrome is not found.
 
+The original site is no longer in the working folder. For these checks, unpack it from the first commit with
+`git archive 8f366b5 initial-app | tar -x`, and delete it afterwards with `rm -rf initial-app`. Git ignores
+that folder, so it cannot be committed again by accident.
+
 - `npm run test:visual` screenshots all 14 pages at 375, 768, 1024, 1280, and 1440px and compares them pixel by
   pixel. Result at handover: **70 of 70 pixel-identical**. Differences, if any, are written to
   `visual-report/` as original | React | difference.
@@ -173,8 +222,9 @@ fix.
 
 - **Colored cards do not lift on hover.** The original stylesheet gives `.door` a hover lift, but its
   scroll-reveal rule overrides it, so only the round arrow moves. The new site does the same.
-- **The film has no captions yet.** Captions need the narration script (see
-  [`initial-app/CONTENT-CHECKLIST.md`](initial-app/CONTENT-CHECKLIST.md)). The film's words are on the page under
+- **The film has no captions yet.** Captions need the narration script (see the original
+  [CONTENT-CHECKLIST.md](https://github.com/Tarakram-AscendQE/shron-website/blob/8f366b502f84bbfce020962948ba0cf54261e647/initial-app/CONTENT-CHECKLIST.md)).
+  The film's words are on the page under
   it. Add a `<track>` in `src/components/common/FilmPlayer.tsx` when the script arrives.
 - **Testimonials are off**, as before. A note in `src/pages/AboutPage.tsx` describes the section to add.
 - **Focus ring color.** Keyboard focus is cobalt, and marigold on ink and cobalt sections, as before; the
@@ -184,12 +234,16 @@ fix.
 
 - **No third-party scripts, fonts, analytics, or video embeds.** The site is self-contained on purpose: it keeps
   pages fast and keeps the privacy notice ("no tracking") true. If analytics are ever added, update the
-  privacy notice first. See [`initial-app/PRIVACY-APPROACH.md`](initial-app/PRIVACY-APPROACH.md).
+  privacy notice first. See the original
+  [PRIVACY-APPROACH.md](https://github.com/Tarakram-AscendQE/shron-website/blob/8f366b502f84bbfce020962948ba0cf54261e647/initial-app/PRIVACY-APPROACH.md).
 - **Keep the film in `public/media/`** under the same names. The structured data and the download link point at it.
 
 ## Other documents
 
-The planning documents from the original package are in `initial-app/` and still apply:
-[CONTENT-CHECKLIST.md](initial-app/CONTENT-CHECKLIST.md) (what Madhu still has to supply),
-[ESSAY-PLAN.md](initial-app/ESSAY-PLAN.md) (how essays are written and sent), and
-[PRIVACY-APPROACH.md](initial-app/PRIVACY-APPROACH.md) (finalizing the privacy notice).
+The planning documents from the original package are in the first commit and still apply:
+[CONTENT-CHECKLIST.md](https://github.com/Tarakram-AscendQE/shron-website/blob/8f366b502f84bbfce020962948ba0cf54261e647/initial-app/CONTENT-CHECKLIST.md)
+(what Madhu still has to supply),
+[ESSAY-PLAN.md](https://github.com/Tarakram-AscendQE/shron-website/blob/8f366b502f84bbfce020962948ba0cf54261e647/initial-app/ESSAY-PLAN.md)
+(how essays are written and sent), and
+[PRIVACY-APPROACH.md](https://github.com/Tarakram-AscendQE/shron-website/blob/8f366b502f84bbfce020962948ba0cf54261e647/initial-app/PRIVACY-APPROACH.md)
+(finalizing the privacy notice).
