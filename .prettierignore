@@ -1,0 +1,6 @@
+initial-app
+dist
+node_modules
+public
+src/content/essays
+package-lock.json

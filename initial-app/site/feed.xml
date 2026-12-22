@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+<title>SHRON Ventures essays</title>
+<link>https://www.shronventures.com/writing.html</link>
+<atom:link href="https://www.shronventures.com/feed.xml" rel="self" type="application/rss+xml"/>
+<description>Essays by Madhu Murty Ronanki on IT services strategy, enterprise AI, the practice of advising, and AI quality engineering.</description>
+<language>en</language>
+<lastBuildDate>Mon, 21 Dec 2026 14:49:24 +0000</lastBuildDate>
+<item>
+<title>The Price of Effort Is Falling</title>
+<link>https://www.shronventures.com/essay-price-of-effort.html</link>
+<guid isPermaLink="true">https://www.shronventures.com/essay-price-of-effort.html</guid>
+<pubDate>Fri, 18 Dec 2026 03:30:00 +0000</pubDate>
+<dc:creator>Madhu Murty Ronanki</dc:creator>
+<category>IT services strategy</category>
+<description>What an IT services firm sells when effort is no longer scarce.</description>
+<content:encoded><![CDATA[<p>For thirty years, IT services firms sold one thing above all: effort. Skilled people, supplied in large numbers, at a predictable price. Clients bought hours, and the firm that supplied the most reliable hours grew.</p>
+<p>That product is losing its price.</p>
+<p>AI now writes code, drafts tests, reads documents, and summarizes requirements. It does not do these things perfectly. It does them cheaply, and it improves each year. When a client can get effort from a tool, the client will not pay a firm the old price for it.</p>
+<p>Revenue hides this for a while. Contracts run for years. Clients move slowly. A firm can report a good quarter while the ground under its model moves. This is the dangerous period, because nothing looks wrong.</p>
+<h2>What stays scarce</h2>
+<p>Effort becomes cheap. Three things do not.</p>
+<p><strong>Judgment.</strong> Someone must decide what to build, what to leave out, and when the work is good enough. A tool can propose. It cannot be responsible.</p>
+<p><strong>Accountability.</strong> When a system fails in production, the client wants a name, not a prompt. The willingness to stand behind an outcome is rare, and it is worth paying for.</p>
+<p><strong>Context.</strong> Knowing how a client's business really works, where the risks are, and which shortcuts will cause harm later. This knowledge is earned slowly. It cannot be downloaded.</p>
+<p>A firm that sells these three things has a future. A firm that sells hours has a countdown.</p>
+<h2>Three choices</h2>
+<p>Strategy for a services firm now comes down to three choices.</p>
+<p><strong>Stop defending the hour.</strong> Every pricing model built on headcount rewards a firm for using more people. AI punishes exactly that. A firm cannot ask its teams to become more productive while its contracts pay for them to be slow.</p>
+<p><strong>Price the outcome.</strong> Clients have always wanted results. Until now, effort was the only thing both sides could measure. As measurement improves, the firm that offers a result at a fixed price, and carries the risk, will win work from the firm that offers a team.</p>
+<p><strong>Own a risk.</strong> The strongest position in any market belongs to the party that takes a risk others want to avoid. For a services firm, that means choosing a domain, knowing it deeply, and guaranteeing something in it.</p>
+<h2>The honest test</h2>
+<p>One question separates the firms that will last from the firms that will fade. If the firm disappeared tomorrow, what would its clients lose that they could not buy elsewhere within a month?</p>
+<p>If the answer is capacity, the firm is in trouble. Capacity is what AI supplies.</p>
+<p>If the answer is a result that clients trust this firm, and only this firm, to deliver, then the firm deserves to exist. The work of the next few years is to make that answer true.</p><p><a href="https://www.shronventures.com/founders.html">Coaching for founders and CEOs</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Pilots Are Not a Strategy</title>
+<link>https://www.shronventures.com/essay-pilots-are-not-a-strategy.html</link>
+<guid isPermaLink="true">https://www.shronventures.com/essay-pilots-are-not-a-strategy.html</guid>
+<pubDate>Fri, 18 Dec 2026 03:30:00 +0000</pubDate>
+<dc:creator>Madhu Murty Ronanki</dc:creator>
+<category>Enterprise AI strategy</category>
+<description>Most enterprises can make AI work once. Strategy is what makes it work at scale.</description>
+<content:encoded><![CDATA[<p>Most large organizations can now show an AI pilot that works. A chatbot answers questions. A model drafts documents. A demonstration impresses the board.</p>
+<p>Then very little changes. The pilot stays a pilot. A second team starts another one. A year later the organization has twenty experiments and no advantage.</p>
+<p>The technology is rarely the problem. The problem is that a list of pilots has been mistaken for a strategy.</p>
+<h2>What a strategy decides</h2>
+<p>A strategy is a set of choices. An enterprise AI strategy has to make at least four.</p>
+<p><strong>Where.</strong> Which few parts of the business will AI change first, and why those? An organization that applies AI everywhere applies it seriously nowhere.</p>
+<p><strong>What must be true.</strong> Every use of AI depends on conditions: data that can be trusted, people who know how to work with the system, and a process that can absorb its output. Naming these conditions early is the difference between a plan and a hope.</p>
+<p><strong>Who answers for it.</strong> When an AI system gives a customer a wrong answer, someone must own the consequence. If that person cannot be named before launch, the system is not ready to launch.</p>
+<p><strong>How it will be proven.</strong> Leaders are asked to trust AI systems they cannot inspect. They should be given evidence instead: what was tested, what was found, and what remains uncertain.</p>
+<h2>Why scale is harder than success</h2>
+<p>A pilot succeeds under care. A small team watches it closely, corrects it quickly, and forgives its mistakes. At scale, that care disappears. The system meets users who do not know its limits, and situations nobody tested.</p>
+<p>This is why moving from pilot to production is not more of the same work. It requires things a pilot never needed: clear ownership, monitoring, rules for when a person must step in, and a way to stop the system when it misbehaves.</p>
+<p>Organizations that skip this work do not avoid it. They meet it later, in front of customers.</p>
+<h2>Trust and scale together</h2>
+<p>Two failures are common. Some organizations trust AI too little. They surround it with so many controls that nothing reaches production. Others scale too quickly and discover the risks in public.</p>
+<p>The goal is neither caution nor speed. It is the ability to expand the use of AI at the same rate as the evidence that it can be relied on. Trust should be earned by the system and recorded by the organization, one decision at a time.</p>
+<h2>A place to start</h2>
+<p>A leadership team can test its own strategy with three questions.</p>
+<p>Can the team name the three places where AI matters most to the business, and say what was deliberately left out?</p>
+<p>For each one, is there a named owner who will answer for the outcome?</p>
+<p>Is there evidence, in a form a board member could read, that each system does what it is supposed to do?</p>
+<p>If the answer to any of these is no, the organization does not yet have an AI strategy. It has activity. The missing piece is not a new model. It is a set of decisions, and decisions are within reach.</p><p><a href="https://www.shronventures.com/leaders.html">Advisory work for leaders</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Advice That Gets Used</title>
+<link>https://www.shronventures.com/essay-advice-that-gets-used.html</link>
+<guid isPermaLink="true">https://www.shronventures.com/essay-advice-that-gets-used.html</guid>
+<pubDate>Fri, 18 Dec 2026 03:30:00 +0000</pubDate>
+<dc:creator>Madhu Murty Ronanki</dc:creator>
+<category>Advisory methods</category>
+<description>Six working methods for advisors whose recommendations must survive contact with reality.</description>
+<content:encoded><![CDATA[<p>Most advice is not rejected. It is thanked, filed, and forgotten. The report is praised in the meeting and missing from the next budget.</p>
+<p>This is seldom because the advice was wrong. It is because the advice was built to be admired, not used. Advice that gets used is built differently, and the difference can be learned.</p>
+<h2>Start from the decision</h2>
+<p>An advisor is usually given a topic: review the operating model, assess readiness, recommend a direction. A topic has no end. A decision does.</p>
+<p>The first task is to find the decision behind the request. Who must decide what, by when, and what happens if they do nothing? Everything that does not help that decision is noise, however interesting.</p>
+<h2>Show the evidence and its weight</h2>
+<p>Not all findings are equal. Some are measured. Some were observed once. Some are informed opinion. A client can work with any of these, but only when told which is which.</p>
+<p>Good advice states its own confidence. It says what is known, what is believed, and what is still a guess. This candor does not weaken a recommendation. It is the reason a client can act on it.</p>
+<h2>Fit it on one page</h2>
+<p>If a recommendation cannot be stated on one page, it is not finished. The page should hold the decision, the recommendation, three reasons, the main risk, and the first step.</p>
+<p>Longer documents have their place. They support the page. They do not replace it. A leader with ten minutes should be able to decide from the page alone.</p>
+<h2>Name the owner and the first step</h2>
+<p>Advice fails most often at the handover. The recommendation is clear, and nobody is responsible for it.</p>
+<p>Every recommendation needs a name beside it, and a first action small enough to begin within a week. Large plans do not start. Small steps do, and a plan that has started is much harder to abandon than a plan that was only proposed.</p>
+<h2>Invite the skeptic early</h2>
+<p>Every organization has a person who will explain why this will not work. Many advisors avoid that person until the final presentation. That is a mistake.</p>
+<p>The skeptic usually knows something real: a past failure, a hidden constraint, a team that is already overloaded. Hearing the objection early improves the advice. Hearing it late ends the meeting.</p>
+<h2>Leave capability behind</h2>
+<p>The last test of advice is what remains when the advisor has gone. If the client can act only when the advisor is present, the client has bought dependence.</p>
+<p>The better aim is to leave the client's own people more capable than before: able to run the method, read the evidence, and make the next decision without help. An advisor who works this way is invited back more often, not less, because trust grows where dependence does not.</p>
+<h2>The measure</h2>
+<p>The measure of advice is simple. Six months later, what is different? If the answer is a document, the work failed, however good the document. If the answer is a decision made and a change in progress, the advice did its job.</p><p><a href="https://www.shronventures.com/leaders.html">How advisory work is done here</a></p>]]></content:encoded>
+</item>
+<item>
+<title>The Quality Engineer AI Needs</title>
+<link>https://www.shronventures.com/essay-quality-engineer-ai-needs.html</link>
+<guid isPermaLink="true">https://www.shronventures.com/essay-quality-engineer-ai-needs.html</guid>
+<pubDate>Fri, 18 Dec 2026 03:30:00 +0000</pubDate>
+<dc:creator>Madhu Murty Ronanki</dc:creator>
+<category>AI quality engineering</category>
+<description>Why testing AI systems is a new skill, and what that skill consists of.</description>
+<content:encoded><![CDATA[<p>For decades, software testing rested on a simple agreement. Give the system the same input and it returns the same output. A tester compared that output with the expected one.</p>
+<p>Generative AI ends this agreement. Ask the same question twice and the answers differ. Both may be acceptable. One may be wrong, in a fluent and confident voice. Often there is no single expected result to compare against.</p>
+<p>This does not make testing less important. It makes testing harder, and it creates a new role: the AI quality engineer.</p>
+<h2>Why existing skills are not enough</h2>
+<p>Experienced testers bring a great deal to AI systems: suspicion, discipline, and an instinct for where things break. These remain valuable. Three habits, however, stop working.</p>
+<p><strong>Pass or fail.</strong> An AI answer is rarely simply right or wrong. Quality becomes a matter of degree, and of rates across many answers.</p>
+<p><strong>The single run.</strong> One good answer proves little. One bad answer may be an accident or a pattern. Only many runs, read carefully, show the difference.</p>
+<p><strong>The fixed script.</strong> A script checks what its author imagined. The most serious AI failures are the ones nobody imagined.</p>
+<h2>The competencies</h2>
+<p>The AI quality engineer adds a set of skills to the tester's foundation.</p>
+<p><strong>Understand how AI systems fail.</strong> They invent facts, ignore instructions, lose track of context, and can be manipulated by the text they read. Knowing the common types of failure tells an engineer where to look.</p>
+<p><strong>Build one first.</strong> An engineer who has built even a small AI system understands its parts, and can say which part caused a wrong answer.</p>
+<p><strong>Set thresholds from risk.</strong> "The system must never do this" is a statement about cost. The engineer helps the business decide how much error is acceptable for each kind of harm, before testing begins.</p>
+<p><strong>Read the data.</strong> Logs and real conversations reveal problems that no metric shows. Reading comes before measuring.</p>
+<p><strong>Design evaluations.</strong> This means choosing what to measure, building test data that represents real use, and knowing what a test suite would and would not catch.</p>
+<p><strong>Check the grader before trusting it.</strong> AI is often used to grade AI. An automated grader is software, and like any software it must be tested before its scores are believed.</p>
+<p><strong>Report numbers that can be defended.</strong> A result such as "92 percent correct" means little without the sample size and the uncertainty around it. The engineer must be able to say how reliable the number is.</p>
+<p><strong>Use AI as a partner, with care.</strong> AI can draft test ideas and test data quickly. The engineer checks the draft, because the partner makes mistakes too.</p>
+<h2>Why it matters now</h2>
+<p>Organizations are placing AI systems in front of customers faster than they are learning to test them. The gap is filled with demonstrations, optimism, and manual spot checks.</p>
+<p>The people who can close this gap are still few. Most of them will not come from outside the testing profession. They will be testers and quality engineers who add these skills to what they already know.</p>
+<p>For a practitioner, this is the clearest way to stay valuable. The old question was "does it work?" The new question is "how often does it work, how is that known, and is that good enough?" The engineer who can answer it will be needed.</p><p><a href="https://www.shronventures.com/programs.html#ai-quality-engineer">The AI Quality Engineer program</a></p>]]></content:encoded>
+</item>
+</channel>
+</rss>
