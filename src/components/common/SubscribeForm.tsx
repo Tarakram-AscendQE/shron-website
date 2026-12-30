@@ -8,7 +8,7 @@ import { FormStatus } from "./Form";
  * that service in a new tab, using the service's own field name for the address.
  */
 export function SubscribeForm({ id, button = "Subscribe" }: { readonly id: string; readonly button?: string }) {
-  const { status, onSubmit } = useSubscribeForm();
+  const { status, onSubmit, clearStatus } = useSubscribeForm();
   const newsletter = config.subscribeEndpoint && !config.preview;
   const inputId = `sub-email-${id}`;
 
@@ -31,7 +31,7 @@ export function SubscribeForm({ id, button = "Subscribe" }: { readonly id: strin
         required
         className="min-h-[52px] flex-[1_1_240px] rounded-full border-2 border-ink bg-white px-[22px] py-3.5 text-ink [font:inherit]"
       />
-      <Button type="submit" arrow>
+      <Button type="submit" arrow onClick={clearStatus}>
         {button}
       </Button>
       <FormStatus message={status} className="basis-full" />

@@ -43,7 +43,7 @@ export function Header() {
         </button>
         <nav
           className={cn(
-            "flex items-center gap-[clamp(14px,2vw,30px)] upto-1020:absolute upto-1020:inset-x-0 upto-1020:top-full upto-1020:flex-col upto-1020:items-stretch upto-1020:gap-0 upto-1020:border-b upto-1020:border-line upto-1020:bg-paper upto-1020:px-gutter upto-1020:pt-2 upto-1020:pb-6",
+            "flex items-center gap-[clamp(14px,2vw,30px)] upto-1020:absolute upto-1020:inset-x-0 upto-1020:top-full upto-1020:flex-col upto-1020:items-stretch upto-1020:gap-0 upto-1020:border-b upto-1020:border-line upto-1020:bg-paper upto-1020:px-gutter upto-1020:pt-2 upto-1020:pb-6 upto-1020:max-h-[calc(100dvh-100%)] upto-1020:overflow-y-auto upto-1020:overscroll-contain",
             open ? "upto-1020:flex" : "upto-1020:hidden",
           )}
           id={NAV_ID}
