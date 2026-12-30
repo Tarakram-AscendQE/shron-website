@@ -61,7 +61,7 @@ function ContactForm() {
   // The visitor's own choice, remembered against the interest the link asked for.
   const [choice, setChoice] = useState<{ for: Interest; value: Interest } | null>(null);
   const interest = choice?.for === requested ? choice.value : requested;
-  const { status, onSubmit } = useContactForm(SUBJECT);
+  const { status, onSubmit, fieldErrors } = useContactForm(SUBJECT);
 
   return (
     <form
@@ -70,18 +70,33 @@ function ContactForm() {
       onSubmit={onSubmit}
       {...revealProps(true)}
     >
-      <TextField id="name" label="Your name" name="name" type="text" autoComplete="name" required />
-      <TextField id="email" label="Email address" name="email" type="email" autoComplete="email" required />
-      <TextField id="role" label="Your role" name="role" type="text" autoComplete="organization-title" />
-      <TextField id="org" label="Organization" name="organization" type="text" autoComplete="organization" />
-      <TextField
-        id="country"
-        label="Country and time zone"
-        name="country"
-        type="text"
-        autoComplete="country-name"
-        full
-      />
+      <div className="flex flex-col gap-2">
+        <TextField id="name" label="Your name" name="name" type="text" autoComplete="name" required />
+        {fieldErrors.name && <p className="text-sm text-red-600" role="alert">{fieldErrors.name}</p>}
+      </div>
+      <div className="flex flex-col gap-2">
+        <TextField id="email" label="Email address" name="email" type="email" autoComplete="email" required />
+        {fieldErrors.email && <p className="text-sm text-red-600" role="alert">{fieldErrors.email}</p>}
+      </div>
+      <div className="flex flex-col gap-2">
+        <TextField id="role" label="Your role" name="role" type="text" autoComplete="organization-title"  required />
+        {fieldErrors.role && <p className="text-sm text-red-600" role="alert">{fieldErrors.role}</p>}
+      </div>
+      <div className="flex flex-col gap-2">
+        <TextField id="org" label="Organization" name="organization" type="text" autoComplete="organization" required />
+        {fieldErrors.organization && <p className="text-sm text-red-600" role="alert">{fieldErrors.organization}</p>}
+      </div>
+      <div className="col-span-full flex flex-col gap-2">
+        <TextField
+          id="country"
+          label="Country and time zone"
+          name="country"
+          type="text"
+          autoComplete="country-name"
+          required
+        />
+        {fieldErrors.country && <p className="text-sm text-red-600" role="alert">{fieldErrors.country}</p>}
+      </div>
       <SelectField
         id="interest"
         label="What are you interested in?"
@@ -94,7 +109,15 @@ function ContactForm() {
           if (isInterest(value)) setChoice({ for: requested, value });
         }}
       />
-      <TextAreaField id="message" label="Your work, and what you want to change" name="message" full required />
+      <div className="col-span-full flex flex-col gap-2">
+        <TextAreaField
+          id="message"
+          label="Your work, and what you want to change"
+          name="message"
+          required
+        />
+        {fieldErrors.message && <p className="text-sm text-red-600" role="alert">{fieldErrors.message}</p>}
+      </div>
       <div className="col-span-full flex flex-col gap-2">
         <Button type="submit" arrow>
           Send message

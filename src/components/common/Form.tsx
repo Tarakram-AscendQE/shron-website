@@ -38,6 +38,13 @@ export function TextAreaField({ id, label, full, ...input }: FieldProps & Textar
   );
 }
 
+/**
+ * The browser makes an open list as wide as its longest option, whatever the width of the field. On narrow
+ * screens the option text shrinks to fit, so the list stays inside the page. The 24.6 is the width of the
+ * longest option ("Program waitlist: Leading Quality in the Age of AI") in ems: raise it for a longer one.
+ */
+const OPTIONS_FIT = "[&_option]:text-[length:min(1em,calc((95vw-30px)/24.6))]";
+
 export function SelectField({
   id,
   label,
@@ -48,7 +55,7 @@ export function SelectField({
   SelectHTMLAttributes<HTMLSelectElement> & { readonly options: readonly { value: string; label: string }[] }) {
   return (
     <Field id={id} label={label} full={full ?? false}>
-      <select id={id} className={CONTROL} {...select}>
+      <select id={id} className={cn(CONTROL, OPTIONS_FIT)} {...select}>
         {options.map((option) => (
           <option key={option.value} value={option.value}>
             {option.label}

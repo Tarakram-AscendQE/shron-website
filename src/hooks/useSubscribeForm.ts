@@ -53,5 +53,10 @@ export function useSubscribeForm() {
     [say],
   );
 
-  return { status, onSubmit } as const;
+  /** Clears the message from an earlier send, so it never sits beside a new error. */
+  const clearStatus = useCallback(() => {
+    say("");
+  }, [say]);
+
+  return { status, onSubmit, clearStatus } as const;
 }

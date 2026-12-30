@@ -15,13 +15,16 @@ import { AUTHOR } from "@/constants/site";
 import { ESSAYS, findEssay } from "@/content/essays";
 import type { Essay } from "@/types/content";
 import { formatMonthYear } from "@/utils/date";
+import { hasEmailDomain } from "@/utils/email";
 import { readingMinutes } from "@/utils/markdown";
 import NotFoundPage from "./NotFoundPage";
+import { useState } from "react";
 
 const MORE_ESSAYS = 4;
 
 function EssayArticle({ essay }: { readonly essay: Essay }) {
   const others = ESSAYS.filter((other) => other.slug !== essay.slug).slice(0, MORE_ESSAYS);
+  const [subscribeError, setSubscribeError] = useState("");
   return (
     <>
       <article>
@@ -57,7 +60,31 @@ function EssayArticle({ essay }: { readonly essay: Essay }) {
           </Stack>
           <Stack reveal>
             <Lead wide>One email for each new essay. Nothing else. You can unsubscribe at any time.</Lead>
-            <SubscribeForm id="essay" />
+            {/*<SubscribeForm id="essay" />*/}
+            <div
+  onSubmitCapture={(event) => {
+    const emailField =
+      event.currentTarget.querySelector<HTMLInputElement>('input[type="email"]');
+
+    if (emailField && (!emailField.validity.valid || !hasEmailDomain(emailField.value))) {
+      event.preventDefault();
+      event.stopPropagation();
+      setSubscribeError(
+        emailField.validity.valueMissing
+          ? "Please enter your email address."
+          : "Please enter a valid email address.",
+      );
+    }
+  }}
+  onInputCapture={() => setSubscribeError("")}
+>
+  <SubscribeForm id="essay" />
+  {subscribeError && (
+    <p role="alert" className="basis-full">
+      {subscribeError}
+    </p>
+  )}
+</div>
             <p className="text-[0.92rem]">
               {"Your email is used only to send new essays. See the "}
               <SmartLink href={ROUTES.privacy} className="[color:inherit]">
