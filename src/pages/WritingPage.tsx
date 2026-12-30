@@ -16,7 +16,10 @@ import { essayPath, ROUTES } from "@/constants/routes";
 import { PUBLIC_FILES } from "@/constants/site";
 import { ESSAYS, LATEST_COUNT } from "@/content/essays";
 import { formatMonthYear } from "@/utils/date";
+import { hasEmailDomain } from "@/utils/email";
 import { revealProps } from "@/utils/reveal";
+import { useState } from "react";
+
 
 export const SUBSCRIBE_ID = "subscribe";
 
@@ -54,6 +57,7 @@ function Archive() {
 }
 
 export default function WritingPage() {
+  const [subscribeError, setSubscribeError] = useState("");
   return (
     <>
       <Hero
@@ -68,7 +72,32 @@ export default function WritingPage() {
         <Lead>
           I write about IT services strategy, enterprise AI, the practice of advising, and the craft of quality.
         </Lead>
-        <SubscribeForm id="writing" />
+        {/*<SubscribeForm id="writing" />*/}
+        <div
+  onSubmitCapture={(event) => {
+    const emailField =
+      event.currentTarget.querySelector<HTMLInputElement>('input[type="email"]');
+
+    if (emailField && (!emailField.validity.valid || !hasEmailDomain(emailField.value))) {
+      event.preventDefault();
+      event.stopPropagation();
+      setSubscribeError(
+        emailField.validity.valueMissing
+          ? "Please enter your email address."
+          : "Please enter a valid email address.",
+      );
+    }
+  }}
+  onInputCapture={() => setSubscribeError("")}
+>
+  <SubscribeForm id="writing" />
+  {subscribeError && (
+    <p role="alert" className="basis-full">
+      {subscribeError}
+    </p>
+  )}
+</div>
+        
         <p className="text-[0.92rem]">
           One email for each new essay. Nothing else. See the{" "}
           <SmartLink href={ROUTES.privacy}>privacy notice</SmartLink>.

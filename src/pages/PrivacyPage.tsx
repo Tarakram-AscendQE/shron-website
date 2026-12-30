@@ -23,8 +23,8 @@ export default function PrivacyPage() {
         <Muted>Last updated: December 2026</Muted>
       </Hero>
       <Band tone="white">
-        <Container>
-          <EssayBody>
+        <Container style={{textAlign: "left"}}>
+          <EssayBody >
             <h2>Who is responsible</h2>
             <p>
               {`This website is run by ${LEGAL_NAME}, ${LOCATION}. For any question about your personal information, write to `}
